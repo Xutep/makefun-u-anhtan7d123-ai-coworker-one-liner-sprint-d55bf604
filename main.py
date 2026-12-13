@@ -9,9 +9,12 @@ LINE = (
 
 
 def main() -> None:
+    line = " ".join(LINE.split())
+    if not 1 <= len(line) <= 120:
+        raise ValueError("entry line must be 1 to 120 characters")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(LINE + "\n")
+        handle.write(line + "\n")
 
 
 if __name__ == "__main__":
